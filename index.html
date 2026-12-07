@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>學習遊戲小屋</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="學習遊戲小屋">
+<meta name="theme-color" content="#fff6e9">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#3a2e4d;background:#fff6e9;background-image:radial-gradient(circle at 10% 0,#ffe0ec 0,transparent 35%),radial-gradient(circle at 95% 20%,#dff3ff 0,transparent 35%),radial-gradient(circle at 50% 100%,#e8f8dc 0,transparent 40%)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:10px 0 6px}
+header .roof{width:84px;height:70px;margin:0 auto}
+h1{margin:4px 0 2px;font-size:clamp(28px,6vw,40px);letter-spacing:3px}
+header p{margin:6px auto 0;max-width:560px;line-height:1.7;font-weight:700;color:#7a6b8f}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.tabs button{font:inherit;font-weight:900;font-size:16px;border:2.5px solid #3a2e4d;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 3px 0 #3a2e4d}
+.tabs button.on{background:#ffd84d}
+.grade{margin-top:22px}
+.grade h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 10px}
+.grade h2 span{font-size:13px;font-weight:800;background:#3a2e4d;color:#fff;border-radius:10px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:3px solid #3a2e4d;border-radius:22px;padding:14px;box-shadow:0 5px 0 rgba(58,46,77,.25);text-decoration:none;color:inherit;transition:transform .12s}
+.card:hover{transform:translateY(-3px)}
+.top{display:flex;gap:12px;align-items:center}
+.ic{width:68px;height:68px;flex:none;border-radius:18px;border:2.5px solid #3a2e4d;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff}
+.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:0;font-size:20px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tags i{font-style:normal;font-size:12px;font-weight:800;border-radius:8px;padding:1px 8px;background:#f1ecf8}
+.tags i.sub{color:#fff}
+.card p{margin:10px 0 12px;line-height:1.65;font-size:15px;font-weight:600;color:#5d5170;flex:1}
+.play{align-self:flex-start;font-weight:900;background:#ffd84d;border:2.5px solid #3a2e4d;border-radius:14px;padding:7px 18px;box-shadow:0 3px 0 #3a2e4d}
+.badge{position:absolute;right:12px;top:-10px;font-size:12px;font-weight:900;background:#ff5c8a;color:#fff;border:2px solid #3a2e4d;border-radius:10px;padding:1px 8px}
+.tips{margin-top:30px;background:#fff;border:3px dashed #c9b8dc;border-radius:20px;padding:14px 18px;line-height:1.75;font-weight:600;color:#5d5170}
+.tips b{color:#3a2e4d}
+footer{text-align:center;margin-top:24px;font-size:13px;color:#9a8db0;font-weight:700}
+</style></head><body><div class="wrap">
+<header>
+ <svg class="roof" viewBox="0 0 84 70"><path d="M6 34L42 6l36 28" fill="#ff8fab" stroke="#3a2e4d" stroke-width="4" stroke-linejoin="round"/><rect x="16" y="32" width="52" height="34" rx="4" fill="#fff" stroke="#3a2e4d" stroke-width="4"/><rect x="36" y="44" width="12" height="22" rx="3" fill="#ffd84d" stroke="#3a2e4d" stroke-width="3"/><circle cx="26" cy="44" r="5" fill="#9fd8ff" stroke="#3a2e4d" stroke-width="3"/><circle cx="58" cy="44" r="5" fill="#9fd8ff" stroke="#3a2e4d" stroke-width="3"/></svg>
+ <h1>學習遊戲小屋</h1>
+ <p>邊玩邊學的課本小遊戲，依年級和版本整理，大人也有專屬的多益練習。點卡片就能開始玩，手機、平板、電腦都可以。</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div class="tips">
+ <b>給家長的小提醒</b><br>
+ ・遊戲進度存在這台裝置的瀏覽器裡。換裝置或清除瀏覽器資料前，可以到各遊戲的「家長區」先備份進度。<br>
+ ・想像 App 一樣使用：iPhone／iPad 用 Safari 打開遊戲，按「分享」→「加入主畫面」。<br>
+ ・iPhone 沒有聲音的話，請確認側邊的靜音開關沒有打開。
+</div>
+<footer>學習遊戲小屋・持續更新中</footer>
+</div>
+<script>
+const BASE='https://natty1019-sudo.github.io/';
+const SUBC={國語:'#ff7aa2',數學:'#5b8def',英文:'#f59e0b',社會:'#10b981',自然:'#8b5cf6',日文:'#ef4444'};
+const GAMES=[
+ {g:1,repo:'lieagame1',t:'字字探險隊',sub:'國語',ver:'全注音',d:'認字、注音和詞語的冒險遊戲，全部都有注音，適合剛上小學的孩子。'},
+ {g:1,repo:'leiagame2',t:'數字陀螺對決（一上）',sub:'數學',ver:'南一版',d:'答對題目，陀螺就會撞擊對手！收集零件改造陀螺，打完第一賽區還有更難的「星光聯賽」。全注音。',isNew:1},
+ {g:3,repo:'math3',t:'數字陀螺對決（三上）',sub:'數學',ver:'南一版',d:'10000 以內的數、加減、乘除、毫米、公斤公克、分數、規律。家長可以設定學校教到哪一個單元。',isNew:1},
+ {g:3,repo:'lucygame_en1',t:'甜點英文店',sub:'英文',ver:'何嘉仁',d:'經營甜點咖啡店學英文單字，還有拼字工坊、店長衣櫃和寵物夥伴。'},
+ {g:3,repo:'lucygame_soc1',t:'小偵探社',sub:'社會',ver:'南一版',d:'每一課都是一件案子：讀線索、做推理、破案，還有神祕怪盜等你揭開身分。'},
+ {g:3,repo:'lucygame_sci1',t:'自然魔法消消樂',sub:'自然',ver:'康軒版',d:'玩消除遊戲趕走迷霧，遇到問號方塊就答自然題目。收集寶物，合成魔法道具。',isNew:1},
+ {g:6,repo:'mathstar6',t:'星光魔導偶像團',sub:'數學',ver:'康軒版',d:'漫畫冒險學圓周長、圓面積和速率。先看懂概念、學會解題咒語，再完成任務。',isNew:1},
+ {g:9,repo:'toeicplay',t:'多益大冒險',sub:'英文',ver:'多益 TOEIC',d:'每天利用零碎時間玩幾關，跟麻糬水獺 Otto 一起把多益從 400 分衝上 500 分。有單字、聽力、閱讀和錯題自動複習，一台裝置可以建 4 個家人檔案。',isNew:1},
+ {g:0,repo:'natty_jp',t:'小旅人日本行',sub:'日文',ver:'零基礎',d:'跟著小熊旅人去日本，從五十音開始，用旅行情境學日文。'}
+];
+const GN={1:'一年級',3:'三年級',6:'六年級',0:'其他語言',9:'大人進修'};
+const ORDER=[1,3,6,0,9];
+let cur='all';
+function card(x){const c=SUBC[x.sub]||'#999';
+ return `<a class="card" href="${BASE}${x.repo}/" target="_blank" rel="noopener">${x.isNew?'<span class="badge">新</span>':''}
+ <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
+ <div><h3>${x.t}</h3><div class="tags"><i class="sub" style="background:${c}">${x.sub}</i><i>${x.ver}</i>${x.g&&x.g!==9?`<i>${GN[x.g]}</i>`:''}</div></div></div>
+ <p>${x.d}</p><span class="play">開始玩 ▶</span></a>`;}
+function draw(){
+ document.getElementById('tabs').innerHTML=[['all','全部'],...ORDER.map(g=>[String(g),GN[g]])].map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="cur='${k}';draw()">${n}</button>`).join('');
+ document.getElementById('list').innerHTML=ORDER.filter(g=>cur==='all'||String(g)===cur).map(g=>{const xs=GAMES.filter(x=>x.g===g);return xs.length?`<section class="grade"><h2>${GN[g]}<span>${xs.length} 個遊戲</span></h2><div class="grid">${xs.map(card).join('')}</div></section>`:''}).join('');}
+draw();
+</script></body></html>
