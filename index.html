@@ -39,7 +39,7 @@ footer{text-align:center;margin-top:24px;font-size:13px;color:#9a8db0;font-weigh
 <header>
  <svg class="roof" viewBox="0 0 84 70"><path d="M6 34L42 6l36 28" fill="#ff8fab" stroke="#3a2e4d" stroke-width="4" stroke-linejoin="round"/><rect x="16" y="32" width="52" height="34" rx="4" fill="#fff" stroke="#3a2e4d" stroke-width="4"/><rect x="36" y="44" width="12" height="22" rx="3" fill="#ffd84d" stroke="#3a2e4d" stroke-width="3"/><circle cx="26" cy="44" r="5" fill="#9fd8ff" stroke="#3a2e4d" stroke-width="3"/><circle cx="58" cy="44" r="5" fill="#9fd8ff" stroke="#3a2e4d" stroke-width="3"/></svg>
  <h1>學習遊戲小屋</h1>
- <p>邊玩邊學的課本小遊戲，依年級和版本整理，大人也有專屬的多益練習。點卡片就能開始玩，手機、平板、電腦都可以。</p>
+ <p>邊玩邊學的課本小遊戲，依年級和版本整理，大人也有多益和日文可以練習。點卡片就能開始玩，手機、平板、電腦都可以。</p>
 </header>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
@@ -63,10 +63,10 @@ const GAMES=[
  {g:3,repo:'lucygame_sci1',t:'自然魔法消消樂',sub:'自然',ver:'康軒版',d:'玩消除遊戲趕走迷霧，遇到問號方塊就答自然題目。收集寶物，合成魔法道具。',isNew:1},
  {g:6,repo:'mathstar6',t:'星光魔導偶像團',sub:'數學',ver:'康軒版',d:'漫畫冒險學圓周長、圓面積和速率。先看懂概念、學會解題咒語，再完成任務。',isNew:1},
  {g:9,repo:'toeicplay',t:'多益大冒險',sub:'英文',ver:'多益 TOEIC',d:'每天利用零碎時間玩幾關，跟麻糬水獺 Otto 一起把多益從 400 分衝上 500 分。有單字、聽力、閱讀和錯題自動複習，一台裝置可以建 4 個家人檔案。',isNew:1},
- {g:0,repo:'natty_jp',t:'小旅人日本行',sub:'日文',ver:'零基礎',d:'跟著小熊旅人去日本，從五十音開始，用旅行情境學日文。'}
+ {g:9,repo:'natty_jp',t:'小旅人日本行',sub:'日文',ver:'零基礎',d:'跟著小熊旅人去日本，從五十音開始，用旅行情境學日文。'}
 ];
-const GN={1:'一年級',3:'三年級',6:'六年級',0:'其他語言',9:'大人進修'};
-const ORDER=[1,3,6,0,9];
+const GN={1:'一年級',3:'三年級',6:'六年級',9:'大人進修'};
+const ORDER=[1,3,6,9];
 let cur='all';
 function card(x){const c=SUBC[x.sub]||'#999';
  return `<a class="card" href="${BASE}${x.repo}/" target="_blank" rel="noopener">${x.isNew?'<span class="badge">新</span>':''}
