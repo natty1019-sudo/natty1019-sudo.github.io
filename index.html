@@ -57,6 +57,7 @@ const SUBC={國語:'#ff7aa2',數學:'#5b8def',英文:'#f59e0b',社會:'#10b981',
 const GAMES=[
  {g:1,repo:'lieagame1',t:'字字探險隊',sub:'國語',ver:'全注音',d:'認字、注音和詞語的冒險遊戲，全部都有注音，適合剛上小學的孩子。'},
  {g:1,repo:'leiagame2',t:'數字陀螺對決（一上）',sub:'數學',ver:'南一版',d:'答對題目，陀螺就會撞擊對手！收集零件改造陀螺。三個賽區越打越難：星光聯賽、宇宙冠軍盃，還有 18 場總複習對戰。全注音。',isNew:1},
+ {g:1,repo:'leiagame3',t:'國字大陸',sub:'國語',ver:'康軒版',d:'星綺掉進國字大陸，和墨音、小墨蟲點點一起修好被墨跡蓋住的字。一上國字一到十和第一到六課生字，有聽音選字、看注音找字、偏旁小幫手和排句子。全注音。',isNew:1},
  {g:3,repo:'math3',t:'數字陀螺對決（三上）',sub:'數學',ver:'南一版',d:'10000 以內的數、加減、乘除、毫米、公斤公克、分數、規律。家長可以設定學校教到哪一個單元。',isNew:1},
  {g:3,repo:'lucygame_en1',t:'甜點英文店',sub:'英文',ver:'何嘉仁',d:'經營甜點咖啡店學英文單字，還有拼字工坊、店長衣櫃和寵物夥伴。'},
  {g:3,repo:'lucygame_soc1',t:'小偵探社',sub:'社會',ver:'南一版',d:'每一課都是一件案子：讀線索、做推理、破案，還有神祕怪盜等你揭開身分。'},
@@ -72,7 +73,7 @@ const ORDER=[1,3,6,9];
 let cur='all';
 function card(x){const c=SUBC[x.sub]||'#999';
  return `<a class="card" href="${BASE}${x.repo}/" target="_blank" rel="noopener">${x.isNew?'<span class="badge">新</span>':''}
- <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
+ <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png?v=20261214" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
  <div><h3>${x.t}</h3><div class="tags"><i class="sub" style="background:${c}">${x.sub}</i><i>${x.ver}</i>${x.g&&x.g!==9?`<i>${GN[x.g]}</i>`:''}</div></div></div>
  <p>${x.d}</p><span class="play">開始玩 ▶</span></a>`;}
 function draw(){
