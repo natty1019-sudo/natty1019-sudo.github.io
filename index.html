@@ -67,7 +67,7 @@ const GAMES=[
  {g:3,repo:'lucygame_en1',t:'甜點英文店',sub:'英文',ver:'何嘉仁',d:'經營甜點咖啡店學英文單字，還有拼字工坊、店長衣櫃和寵物夥伴。'},
  {g:3,repo:'lucygame_soc1',t:'小偵探社',sub:'社會',ver:'南一版',d:'每一課都是一件案子：讀線索、做推理、破案，還有神祕怪盜等你揭開身分。'},
  {g:3,repo:'lucygame_sci1',t:'自然魔法消消樂',sub:'自然',ver:'康軒版',d:'玩消除遊戲趕走迷霧，遇到問號方塊就答自然題目。收集寶物，合成魔法道具。',isNew:1},
- {g:3,repo:'lucygame_ch1',t:'文字冒險王國',sub:'國語',ver:'南一版',d:'書蟲偵探月希翻開課本找線索，修好被墨跡蓋住的課文。三上第1～12課全部開放，有聽音選字、抓假字、找部首和課文偵探；還有王城總複習和最終決戰，過關換服裝、配件和髮型。',isNew:1},
+ {g:3,repo:'lucygame_ch1',t:'文字冒險王國',sub:'國語',ver:'南一版',d:'書蟲偵探月希翻開課本找線索，修好被墨跡蓋住的課文。三上第1～12課全部開放，有聽音選字、抓假字、找部首和課文偵探；還有王城總複習和最終決戰，過關換服裝、配件和髮型。新增期末考特訓塔（第7～12課）：課文、筆畫、照樣造句、造句、改錯字。',isNew:1},
  {g:3,repo:'mathstar3',t:'魔導偶像團・見習篇',sub:'數學',ver:'南一版',d:'漫畫冒險學三上第6～9單元：除法、找規律、分數、圓。有練功房可以隨機出題，升級、過關都能換新衣服、配件、髮型和魔法陣。',isNew:1},
  {g:6,repo:'mathstar6',t:'星光魔導偶像團',sub:'數學',ver:'康軒版',d:'漫畫冒險學圓周長、圓面積和速率。先看懂概念、學會解題咒語，再完成任務。',isNew:1},
  {g:9,repo:'toeicplay',t:'多益大冒險',sub:'英文',ver:'多益 TOEIC',d:'每天利用零碎時間玩幾關，跟麻糬水獺 Otto 一起把多益從 400 分衝上 500 分。有單字、聽力、閱讀和錯題自動複習，一台裝置可以建 4 個家人檔案。',isNew:1},
@@ -78,7 +78,7 @@ const ORDER=[13,1,3,6,9];
 let cur='all';
 function card(x){const c=SUBC[x.sub]||'#999';
  return `<a class="card" href="${BASE}${x.repo}/" target="_blank" rel="noopener">${x.isNew?'<span class="badge">新</span>':''}
- <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png?v=20270102a" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
+ <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png?v=20270102b" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
  <div><h3>${x.t}</h3><div class="tags"><i class="sub" style="background:${c}">${x.sub}</i><i>${x.ver}</i>${x.g&&x.g!==9?`<i>${GN[x.g]}</i>`:''}</div></div></div>
  <p>${x.d}</p><span class="play">開始玩 ▶</span></a>`;}
 function draw(){
