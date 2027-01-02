@@ -63,7 +63,7 @@ const GAMES=[
  {g:13,repo:'musicgame4',t:'彩虹長笛節奏祭',sub:'音樂',ver:'長笛',d:'按住長笛上的按鍵做出指法，音符流到判定線就會吹出聲音！13 首歌分四站，從左手三個音一路練到高音區，還有指法圖鑑和自由吹奏。',isNew:1},
  {g:1,repo:'leiagame4',t:'軟萌數學消消樂',sub:'數學',ver:'南一版',d:'和軟萌小動物一起玩消除遊戲，消掉問號方塊就回答數學題。一上第1～9單元：數數、比長短、分與合、形狀、加減法、時間。三座小島81關，全注音。',isNew:1},
  {g:1,repo:'leiagame3',t:'國字大陸',sub:'國語',ver:'康軒版',d:'星綺掉進國字大陸，和墨音、小墨蟲點點一起修好被墨跡蓋住的字。一上國字一到十和第一到六課生字，有聽音選字、看注音找字、偏旁小幫手和排句子。可以換髮型、髮夾和眼鏡。全注音。',isNew:1},
- {g:3,repo:'math3',t:'數字陀螺對決（三上）',sub:'數學',ver:'南一版',d:'10000 以內的數、加減、乘除、毫米、公斤公克、分數、規律。家長可以設定學校教到哪一個單元。',isNew:1},
+ {g:3,repo:'math3',t:'數字陀螺對決（三上）',sub:'數學',ver:'南一版',d:'10000 以內的數、加減、乘除、毫米、公升和毫升、分數、圓。新開放第二、三賽區，主打第 6～9 單元。家長可以設定學校教到哪一個單元。',isNew:1},
  {g:3,repo:'lucygame_en1',t:'甜點英文店',sub:'英文',ver:'何嘉仁',d:'經營甜點咖啡店學英文單字，還有拼字工坊、店長衣櫃和寵物夥伴。'},
  {g:3,repo:'lucygame_soc1',t:'小偵探社',sub:'社會',ver:'南一版',d:'每一課都是一件案子：讀線索、做推理、破案，還有神祕怪盜等你揭開身分。'},
  {g:3,repo:'lucygame_sci1',t:'自然魔法消消樂',sub:'自然',ver:'康軒版',d:'玩消除遊戲趕走迷霧，遇到問號方塊就答自然題目。收集寶物，合成魔法道具。',isNew:1},
@@ -78,7 +78,7 @@ const ORDER=[13,1,3,6,9];
 let cur='all';
 function card(x){const c=SUBC[x.sub]||'#999';
  return `<a class="card" href="${BASE}${x.repo}/" target="_blank" rel="noopener">${x.isNew?'<span class="badge">新</span>':''}
- <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png?v=20261230c" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
+ <div class="top"><div class="ic" style="background:${c}"><img src="${BASE}${x.repo}/icon-192.png?v=20270102a" alt="" onerror="const p=this.parentNode;p.textContent='${x.sub[0]}'"></div>
  <div><h3>${x.t}</h3><div class="tags"><i class="sub" style="background:${c}">${x.sub}</i><i>${x.ver}</i>${x.g&&x.g!==9?`<i>${GN[x.g]}</i>`:''}</div></div></div>
  <p>${x.d}</p><span class="play">開始玩 ▶</span></a>`;}
 function draw(){
